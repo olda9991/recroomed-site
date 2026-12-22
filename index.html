@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>recroomed — Rec Room Revival</title>
+<meta name="description" content="recroomed: a community Rec Room revival. Host your own server, patch the client, play together.">
+<style>
+  :root {
+    --bg: #0b0f1a; --bg2: #131a2b; --fg: #e6e9f2; --muted: #b7bfd4;
+    --accent: #7c5cff; --accent2: #00d4ff; --card: #161d30; --border: #1f2740;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); margin: 0; line-height: 1.6; }
+  a { color: var(--accent2); }
+  .hero { padding: 80px 24px 60px; text-align: center; background: radial-gradient(ellipse at top, #1a1f3a 0%, var(--bg) 70%); }
+  h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin: 0; background: linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; letter-spacing: -1px; }
+  .tagline { font-size: 1.2rem; color: var(--muted); max-width: 720px; margin: 16px auto 32px; }
+  .cta { display: inline-block; margin: 8px; padding: 12px 26px; background: var(--accent); color: #fff; border-radius: 10px; text-decoration: none; font-weight: 600; transition: transform .15s, box-shadow .15s; }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,92,255,.4); }
+  .cta.secondary { background: transparent; border: 1px solid var(--border); }
+  section { max-width: 1000px; margin: 0 auto; padding: 48px 24px; }
+  h2 { font-size: 1.8rem; color: #fff; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--border); padding: 20px; border-radius: 12px; transition: border-color .2s; }
+  .card:hover { border-color: var(--accent); }
+  .card h3 { margin: 0 0 8px; color: #fff; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  code { background: #1a2033; padding: 2px 8px; border-radius: 5px; font-size: .88em; color: var(--accent2); }
+  .badge { display: inline-block; background: var(--accent); color: #fff; padding: 4px 10px; border-radius: 20px; font-size: .78rem; font-weight: 600; margin-bottom: 16px; }
+  .steps { counter-reset: step; }
+  .step { position: relative; padding-left: 48px; margin-bottom: 20px; }
+  .step::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .feat { background: var(--bg2); padding: 16px; border-radius: 10px; border: 1px solid var(--border); }
+  .feat .icon { font-size: 1.6rem; margin-bottom: 6px; }
+  .feat h4 { margin: 0 0 4px; color: #fff; }
+  .feat p { margin: 0; color: var(--muted); font-size: .9rem; }
+  footer { text-align: center; padding: 40px 24px; color: #6b7390; font-size: .85rem; border-top: 1px solid var(--border); margin-top: 40px; }
+  .nav { display: flex; gap: 20px; justify-content: center; padding: 16px; background: rgba(11,15,26,.7); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); }
+  .nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+  .nav a:hover { color: #fff; }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="#get-started">Get Started</a>
+  <a href="#servers">Servers</a>
+  <a href="#features">Features</a>
+  <a href="#download">Download</a>
+  <a href="#roomie">Roomie AI</a>
+</nav>
+<div class="hero">
+  <span class="badge">Community Revival</span>
+  <h1>recroomed</h1>
+  <p class="tagline">A community Rec Room revival. Host your own server, patch the client, play together — with full control over your world.</p>
+  <a class="cta" href="#get-started">Get Started</a>
+  <a class="cta secondary" href="#servers">Make a Server</a>
+</div>
+<section id="get-started">
+  <h2>Get Started</h2>
+  <p class="lead">Three steps from clone to play.</p>
+  <div class="steps">
+    <div class="step"><strong>Server</strong> — Clone recroomed-server, run <code>local/setup.sh</code>, then <code>local/server.sh start</code>.</div>
+    <div class="step"><strong>Patch</strong> — Run <code>recroomed/patcher/apply-patch.sh</code> to point the Uranium client at your backend.</div>
+    <div class="step"><strong>Play</strong> — Launch with <code>recroomed/launch-recroomed.sh</code> and sign in.</div>
+  </div>
+</section>
+<section id="servers">
+  <h2>Make Your Own Server</h2>
+  <p class="lead">recroomed is built on mejrec-server (recflare fork, MIT). Anyone can host.</p>
+  <div class="grid">
+    <div class="card"><h3>Self-hosted</h3><p>Fully local backend — 27 workers + Photon + TLS proxy. No cloud dependency.</p></div>
+    <div class="card"><h3>Custom rooms</h3><p>45+ seeded rooms, clone and customize. Maker pen in every room.</p></div>
+    <div class="card"><h3>Accounts &amp; auth</h3><p>In-game sign-up and sign-in. Admin roles, RR+ and developer menus.</p></div>
+    <div class="card"><h3>Open source</h3><p>MIT-licensed. Fork, modify, share your server with the community.</p></div>
+  </div>
+</section>
+<section id="features">
+  <h2>Features</h2>
+  <p class="lead">Everything you need for a full Rec Room experience.</p>
+  <div class="features">
+    <div class="feat"><div class="icon">🎮</div><h4>VR &amp; Screen</h4><p>Play in VR or on desktop.</p></div>
+    <div class="feat"><div class="icon">🗣️</div><h4>Voice chat</h4><p>Via Photon Cloud (optional).</p></div>
+    <div class="feat"><div class="icon">🤖</div><h4>Roomie AI</h4><p>Ollama-powered assistant.</p></div>
+    <div class="feat"><div class="icon">🎨</div><h4>Avatar items</h4><p>3,000+ items, skins, consumables.</p></div>
+    <div class="feat"><div class="icon">🏠</div><h4>Rooms</h4><p>Maker pen, roles, saves.</p></div>
+    <div class="feat"><div class="icon">🚀</div><h4>Launcher</h4><p>Cross-platform GUI.</p></div>
+  </div>
+</section>
+<section id="download">
+  <h2>Downloads</h2>
+  <p class="lead">Every recroomed build and installer in one place.</p>
+  <div class="grid">
+    <div class="card"><h3>Mobile Client (patched APK)</h3><p>Rec Room 2025 (Dec 2025 build) patched to trust the recroomed CA and use DNS hostnames — no private IPs. ~41 MB. May need asset packs from Play Store on first launch.</p><a class="cta" href="/downloads/recroomed-mobile.apk" download>Download APK</a></div>
+    <div class="card"><h3>Mobile Client (full XAPK)</h3><p>Full Rec Room 2025 mobile build with all asset packs included. Patched the same way as the APK. ~1.3 GB.</p><a class="cta" href="/downloads/recroomed-mobile.xapk" download>Download XAPK</a></div>
+    <div class="card"><h3>Rec Room 2025 Client (PC)</h3><p>Rec Room build 20250718.01 (July 2025) for PC. Use the 2025 patch below to point it at your recroomed server. ~6-8 GB. Hosted on an external mirror.</p><a class="cta" href="https://s3.g.megas4.com/2koayuyiwxv4groxzwdbbxg43cwustavrkvfb/recflare/2025/client.zip" download>Download client.zip</a><p style="margin-top:10px;font-size:.85rem;color:var(--muted)">MD5: 6820e89bff41906ded7f5c066027f1d6</p></div>
+    <div class="card"><h3>2025 Patch (injector)</h3><p>2025Patch.dll + Injector.exe for Rec Room build 20250718.01. Unpack into the 2025 client folder. ~50 KB.</p><a class="cta" href="/downloads/2025Patch-v0.0.8-x64.zip" download>Download ZIP</a></div>
+    <div class="card"><h3>Linux / macOS (2025)</h3><p>Standalone script: downloads the 2025 client + patch, configures for recroomed. Run <code>bash install-2025-config.sh</code>.</p><a class="cta" href="/downloads/install-2025-config.sh" download>Download .sh</a></div>
+    <div class="card"><h3>Windows (2025)</h3><p>Double-click <code>install-2025-config.bat</code> — downloads the 2025 client + patch and configures for recroomed.</p><a class="cta" href="/downloads/install-2025-config.bat" download>Download .bat</a><p style="margin-top:10px"><a href="/downloads/install-2025-config.ps1" download>PowerShell script</a></p></div>
+    <div class="card"><h3>Config Package</h3><p>Everything for the 2023 (Vanilla) client: net.rec.plugin.cfg, vanilla.net.patch.cfg, Linux/macOS and Windows install scripts, BepInEx, Python, and the recroomed CA cert. ~60 MB.</p><a class="cta" href="/downloads/recroomed-2023-client.zip" download>Download ZIP</a></div>
+    <div class="card"><h3>Linux / macOS</h3><p>Standalone install script. Run <code>sudo bash install-2023-config.sh</code>.</p><a class="cta" href="/downloads/install-2023-config.sh" download>Download .sh</a></div>
+    <div class="card"><h3>Windows</h3><p>Double-click <code>install-2023-config.bat</code> — it auto-detects your Rec Room install (no admin needed), installs BepInEx + Python + Roomie AI deps, and adds a Start Menu shortcut.</p><a class="cta" href="/downloads/install-2023-config.bat" download>Download .bat</a><p style="margin-top:10px"><a href="/downloads/install-2023-config.ps1" download>PowerShell script</a></p></div>
+    <div class="card"><h3>Launcher</h3><p>Recroomed GUI launcher for Linux. Manages your server, config, and game launch.</p><a class="cta" href="/downloads/recroomed-launcher-linux" download>Download Launcher</a></div>
+    <div class="card"><h3>VanillaLauncher</h3><p>Use VanillaLauncher 1.0.17 to install the 2023 client, then apply the config.</p><a class="cta" href="/downloads/VanillaLauncher-1.0.17-x64.msi" download>Download MSI</a></div>
+    <div class="card"><h3>Manual Config Files</h3><p>Individual files: <a href="/downloads/net.rec.plugin.cfg" download>net.rec.plugin.cfg</a>, <a href="/downloads/vanilla.net.patch.cfg" download>vanilla.net.patch.cfg</a>, and <a href="/downloads/recroomed-ca.crt" download>recroomed-ca.crt</a>.</p></div>
+    <div class="card"><h3>WinlatorXR (PCVR on VR headset, no PC)</h3><p>Run Windows PCVR games like RecRoomed on standalone VR headsets using Wine and Box64. No PC needed. ~927 MB. Package: com.winlator.cmod (Dawn 42).</p><a class="cta" href="/downloads/winlatorxr-dawn-42.apk" download>Download APK</a></div>
+  </div>
+</section>
+<section id="roomie">
+  <h2>Roomie AI</h2>
+  <p class="lead">Roomie is the built-in assistant powered by Ollama. Ask it anything about setup and troubleshooting.</p>
+  <div class="card"><code>python3 roomie/roomie.py "how do I start the server?"</code></div>
+</section>
+<footer>
+  recroomed — unofficial fan project, not affiliated with Rec Room Inc.
+</footer>
+</body>
+</html>
